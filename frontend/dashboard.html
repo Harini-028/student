@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | Student Management</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="main-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2>ADB Tech</h2>
+    <p id="welcomeUser"></p>
+
+    <ul>
+      <li><a href="dashboard.html" class="active">Dashboard</a></li>
+      <li><a href="admin.html">Admin Panel</a></li>
+      <li><a href="student.html">Students</a></li>
+      <li><a href="subject.html">Subjects</a></li>
+      <li><a href="report.html">Report</a></li>
+      <li><a href="#" onclick="logout()">Logout</a></li>
+    </ul>
+
+    <button onclick="toggleDarkMode()" style="margin-top:20px; width:100%;">
+      🌙 Dark Mode
+    </button>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="content">
+
+    <header class="topbar">
+      <h1>Dashboard</h1>
+      <p>Welcome to Student & Subject Management System</p>
+    </header>
+
+    <!-- TOP CARDS -->
+    <section class="cards">
+
+      <div class="card">
+        <h3>Total Students</h3>
+        <p id="totalStudents">0</p>
+      </div>
+
+      <div class="card">
+        <h3>Average Marks</h3>
+        <p id="avgMarks">0</p>
+      </div>
+
+      <div class="card">
+        <h3>Attendance %</h3>
+        <p id="avgAttendance">0%</p>
+      </div>
+
+      <div class="card">
+        <h3>Pass Students</h3>
+        <p id="passCount">0</p>
+      </div>
+      <div class="card">
+  <h3>Pass %</h3>
+  <p id="passPercent">0%</p>
+</div>
+
+      <div class="card">
+        <h3>Fail Students</h3>
+        <p id="failCount">0</p>
+      </div>
+
+      <div class="card">
+        <h3>Top Student</h3>
+        <p id="topStudent">-</p>
+      </div>
+
+    </section>
+
+    <!-- GRAPH SECTION -->
+    <div style="display:flex; gap:20px; margin-top:20px;">
+
+      <!-- SUBJECT AVG -->
+      <div style="flex:1; background:#f1f5f9; padding:20px; border-radius:10px;">
+        <h3>Subject Avg</h3>
+        <p id="avgMarksDisplay" style="font-size:28px; color:#2563eb;">0</p>
+      </div>
+      <div class="dashboard-box">
+  <h2>Attendance Overview</h2>
+  <canvas id="attendanceChart"></canvas>
+</div>
+
+      <!-- MARKS OVERVIEW -->
+      <div style="flex:2; background:#f1f5f9; padding:20px; border-radius:10px;">
+        <h3>Marks Overview</h3>
+        <canvas id="marksChart"></canvas>
+      </div>
+
+    </div>
+
+    <!-- SYSTEM INFO -->
+    <section class="dashboard-box">
+      <h2>System Overview</h2>
+      <p>
+        This dashboard helps administrators manage student records, track attendance,
+        monitor average marks, and maintain subject information in a centralized system.
+      </p>
+    </section>
+
+  </div>
+  <div class="card">
+  <h3>Announcements</h3>
+  <p>📢 Internal exam starts Monday</p>
+</div>
+</div>
+
+<!-- SCRIPTS -->
+<script src="js/logout.js"></script>
+<script src="js/authCheck.js"></script>
+<script src="js/theme.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>

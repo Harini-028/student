@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="main-layout">
+    <aside class="sidebar">
+      <h2>ADB Tech</h2>
+      <ul>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="student.html">Students</a></li>
+        <li><a href="subject.html">Subjects</a></li>
+        <li><a href="report.html" class="active">Report</a></li>
+        <li><a href="#" onclick="logout()">Logout</a></li>
+      </ul>
+      <button onclick="toggleDarkMode()" style="margin-top:20px; width:100%;">
+  🌙 Dark Mode
+</button>
+    </aside>
+
+    <div class="content">
+      <header class="topbar">
+        <h1>Student Report</h1>
+        <p>Summary of student performance</p>
+      </header>
+
+      <div class="table-box">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Mark</th>
+              <th>Attendance</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="reportList"></tbody>
+        </table>
+      </div>
+      <button onclick="downloadPDF()">Download PDF</button>
+      <button onclick="window.print()">Print Report</button>
+      <button onclick="window.print()">Print Report</button>
+    </div>
+  </div>
+  <script src="js/theme.js"></script>
+  <script src="js/authCheck.js"></script>
+  <script src="js/logout.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+  <script src="js/report.js"></script>
+</body>
+</html>

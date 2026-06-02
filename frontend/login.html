@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="login-body">
+
+  <div class="login-wrapper">
+
+    <!-- LEFT SIDE -->
+    <div class="login-left">
+      <h1>ADB Technologies</h1>
+      <p>Student & Subject Management System</p>
+      <span>Manage students, marks, attendance, and subjects in one place.</span>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="login-right">
+      <div class="login-card">
+
+        <h2>Welcome Back</h2>
+        <p>Please login to continue</p>
+
+        <!-- EMAIL -->
+        <div class="input-group">
+          <input type="email" id="email" required>
+          <label>Email</label>
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="input-group password-box">
+          <input type="password" id="password" required>
+          <label>Password</label>
+          <span class="toggle" onclick="togglePassword()">👁</span>
+        </div>
+
+        <button id="loginBtn" type="button" onclick="login()">Login</button>
+
+<p id="errorMsg" style="color:red; font-size:14px; margin-top:10px;"></p>
+
+        <p class="signup-link">
+          Don’t have an account? <a href="signup.html">Sign Up</a>
+        </p>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/login.js"></script>
+
+  <!-- 👁 PASSWORD SCRIPT -->
+  <script>
+    function togglePassword() {
+      const pass = document.getElementById("password");
+      pass.type = pass.type === "password" ? "text" : "password";
+    }
+  </script>
+
+</body>
+</html>

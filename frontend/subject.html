@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Subject Management</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="main-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2>ADB Tech</h2>
+    <ul>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="student.html">Students</a></li>
+      <li><a href="subject.html" class="active">Subjects</a></li>
+      <li><a href="report.html">Report</a></li>
+      <li><a href="#" onclick="logout()">Logout</a></li>
+    </ul>
+    <button onclick="toggleDarkMode()" style="margin-top:20px; width:100%;">
+  🌙 Dark Mode
+</button>
+  </aside>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <header class="topbar">
+      <h1>Subject Management</h1>
+      <p>Add and manage subject details</p>
+    </header>
+
+    <!-- FORM -->
+    <div class="form-box">
+      <input type="text" id="studentName" placeholder="Student Name">
+      <input type="text" id="subjectName" placeholder="Subject Name">
+      <input type="number" id="subjectMark" placeholder="Subject Mark">
+
+      <button id="subjectBtn" onclick="addOrUpdateSubject()">Add Subject</button>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-box">
+      <table>
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Subject</th>
+            <th>Mark</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="subjectList"></tbody>
+      </table>
+    </div>
+    <div class="dashboard-box">
+  <h2>📚 Subject Syllabus</h2>
+
+  <div id="subjectButtons"></div>   <!-- NEW -->
+  <div id="unitDetails"></div>
+</div>
+  </div>
+</div>
+<form id="subjectForm" enctype="multipart/form-data">
+  <input type="text" id="subjectName" placeholder="Enter Subject Name" required>
+  <input type="text" id="subjectCode" placeholder="Enter Subject Code" required>
+  <input type="file" id="subjectFile" accept=".pdf,.ppt,.pptx" required>
+  <button type="submit">Add Subject</button>
+</form>
+
+<h3>Uploaded Subjects</h3>
+<table border="1" width="100%">
+  <thead>
+    <tr>
+      <th>Subject Name</th>
+      <th>Subject Code</th>
+      <th>File</th>
+    </tr>
+  </thead>
+  <tbody id="subjectList"></tbody>
+</table>
+
+
+<script src="js/theme.js"></script>
+<script src="js/authCheck.js"></script>
+<script src="js/logout.js"></script>
+<script src="js/subject.js"></script>
+
+</body>
+</html>
